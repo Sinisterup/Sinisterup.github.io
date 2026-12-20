@@ -1,311 +1,123 @@
-/* =============================================
-   SAFE STORAGE (private windows can throw)
-   ============================================= */
-const store = {
-    get(k)    { try { return localStorage.getItem(k); } catch { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
-};
+/* Shared by index.html and every page in levels/. Everything works without it;
+   this only adds the title-screen shortcuts, the menu selector and lazy media. */
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* =============================================
-   ROUTING — #home / #projects / #skills
+   TITLE SCREEN: Enter, click or tap continues to the menu
+   (scrolling just scrolls, and PRESS START is a plain #menu link)
    ============================================= */
-const PAGES = ['home', 'projects', 'skills'];
-const pages = document.querySelectorAll('.page');
+const title = document.getElementById('home');
+const menuItems = [...document.querySelectorAll('.menu-list a')];
 
-function currentRoute() {
-    const h = location.hash.slice(1);
-    if (PAGES.includes(h)) return h;
-    // a hash pointing inside a page (e.g. #contact) opens that page
-    const el = h && document.getElementById(h);
-    const page = el && el.closest('.page');
-    return page ? page.id : 'home';
+function goToMenu() {
+    if (location.hash === '#menu') document.getElementById('menu').scrollIntoView();
+    else location.hash = 'menu';
+    selectItem(0, true);
 }
 
-function showPage(route, focus) {
-    pages.forEach(p => p.classList.toggle('active', p.id === route));
-    // stagger index for the page-enter animation (capped so long pages don't wait)
-    document.getElementById(route)
-        .querySelectorAll('.hero-grid > *, .stats, .feature, .project-card, .panel')
-        .forEach((el, i) => el.style.setProperty('--i', Math.min(i, 6)));
-    document.querySelectorAll('[data-route]').forEach(a => {
-        if (a.classList.contains('key-link')) {
-            if (a.dataset.route === route) a.setAttribute('aria-current', 'page');
-            else a.removeAttribute('aria-current');
+if (title) {
+    title.addEventListener('click', e => {
+        if (e.target.closest('a')) return;   // PRESS START handles itself
+        goToMenu();
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' || e.altKey || e.ctrlKey || e.metaKey) return;
+        const onTitle = e.target === document.body || title.contains(e.target);
+        if (onTitle && title.getBoundingClientRect().bottom > window.innerHeight / 2) {
+            e.preventDefault();
+            goToMenu();
         }
     });
-    // the #skills page is labelled "about" everywhere it is shown
-    const label = route === 'skills' ? 'about' : route;
-    document.title = route === 'home'
-        ? 'Tan Shang Ren | Gameplay Programmer'
-        : `${label[0].toUpperCase() + label.slice(1)} | Tan Shang Ren`;
-    document.querySelector('.brand-path').textContent = route === 'home' ? '~' : `~/${label}`;
-    const target = location.hash.slice(1);
-    const anchor = target && !PAGES.includes(target) && document.getElementById(target);
-    if (anchor) anchor.scrollIntoView();
-    else window.scrollTo(0, 0);
-    if (focus) document.getElementById('main').focus({ preventScroll: true });
 }
 
-window.addEventListener('hashchange', () => showPage(currentRoute(), true));
-showPage(currentRoute(), false);
-
 /* =============================================
-   PHOSPHOR TOGGLE (green / amber)
+   MAIN MENU: one selected item, moved by arrows, mouse or touch
    ============================================= */
-const themeBtn   = document.getElementById('theme-toggle');
-const themeLabel = document.getElementById('theme-label');
-
-function applyPhosphor(p) {
-    if (p === 'amber') document.documentElement.dataset.phosphor = 'amber';
-    else delete document.documentElement.dataset.phosphor;
-    themeLabel.textContent = p;
-    themeBtn.setAttribute('aria-pressed', String(p === 'amber'));
+function selectItem(i, focus) {
+    if (!menuItems.length) return;
+    const n = (i + menuItems.length) % menuItems.length;
+    menuItems.forEach((a, j) => a.classList.toggle('is-sel', j === n));
+    if (focus) menuItems[n].focus({ preventScroll: true });
 }
-applyPhosphor(store.get('phosphor') === 'amber' ? 'amber' : 'green');
-themeBtn.addEventListener('click', () => {
-    const next = document.documentElement.dataset.phosphor === 'amber' ? 'green' : 'amber';
-    applyPhosphor(next);
-    store.set('phosphor', next);
-});
 
-/* =============================================
-   HACKER TERMINAL — every keypress types more of a real script
-   (SpigotDispenser.cs from Panda Unexpress)
-   ============================================= */
-const SOURCE = `using UnityEngine;
-using Oculus.Interaction;
+if (menuItems.length) {
+    const menu = document.getElementById('menu');
+    let menuInView = false;
+    selectItem(0, false);
 
-public class SpigotDispenser : MonoBehaviour
-{
-    public LiquidBase barrelLiquidType;
-    public MetaSocket cupSocket;
-    public ParticleSystem liquidStream;
-    public float fillSpeed = 15f;
+    menuItems.forEach((a, i) => {
+        a.addEventListener('focus', () => selectItem(i, false));
+        a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') selectItem(i, true); });
+    });
 
-    public Transform spigotHandle;
-    public float pourAngleThreshold = 45f;
-    public float springSpeed = 10f;
-
-    private Grabbable handleGrabbable;
-    public bool isPouring = false;
-    private Quaternion restingRotation;
-    private Vector3 restingPosition;
-
-    void Awake()
-    {
-        if (liquidStream != null) liquidStream.Stop();
-        if (spigotHandle != null)
-        {
-            handleGrabbable = spigotHandle.GetComponent<Grabbable>();
-            restingRotation = spigotHandle.localRotation;
-            restingPosition = spigotHandle.localPosition;
-        }
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([en]) => { menuInView = en.intersectionRatio > 0.5; }, { threshold: [0, 0.5, 1] })
+            .observe(menu.querySelector('.menu-box'));
     }
 
-    protected virtual void Update()
-    {
-        if (spigotHandle != null)
-        {
-            bool isBeingGrabbed = handleGrabbable != null
-                && handleGrabbable.SelectingPointsCount > 0;
-
-            // spring the handle back when the player lets go
-            if (!isBeingGrabbed)
-            {
-                spigotHandle.localRotation = Quaternion.Lerp(
-                    spigotHandle.localRotation, restingRotation,
-                    Time.deltaTime * springSpeed);
-                spigotHandle.localPosition = Vector3.Lerp(
-                    spigotHandle.localPosition, restingPosition,
-                    Time.deltaTime * springSpeed);
-            }
-
-            float pull = Quaternion.Angle(restingRotation, spigotHandle.localRotation);
-            isPouring = pull > pourAngleThreshold;
+    document.addEventListener('keydown', e => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        const inMenu = menu.contains(e.target);
+        if (!inMenu && !(e.target === document.body && menuInView)) return;
+        const cur = menuItems.findIndex(a => a.classList.contains('is-sel'));
+        const moves = { ArrowDown: cur + 1, ArrowUp: cur - 1, Home: 0, End: menuItems.length - 1 };
+        if (e.key in moves) {
+            e.preventDefault();
+            selectItem(moves[e.key], true);
+        } else if (e.key === 'Enter' && !inMenu) {
+            e.preventDefault();
+            menuItems[cur].click();
         }
-
-        if (isPouring && cupSocket != null && cupSocket.HasItem())
-        {
-            CupData cup = cupSocket.GetSocketItem();
-            if (cup != null && !cup.isSealed)
-                cup.AddLiquid(barrelLiquidType, fillSpeed * Time.deltaTime);
-        }
-    }
-}
-`;
-const hackOut = document.getElementById('hack-output');
-let hackPos = 0;
-
-function hackType(n) {
-    hackPos += n;
-    if (hackPos > SOURCE.length) hackPos = 0;   // loop like hackertyper
-    hackOut.textContent = SOURCE.slice(0, hackPos);
-    hackOut.scrollTop = hackOut.scrollHeight;
-}
-if (reducedMotion) hackOut.textContent = SOURCE;
-hackOut.addEventListener('click', () => hackType(18));   // tap to type on touch screens
-
-/* =============================================
-   MONITOR — reel of project frames / code tab
-   ============================================= */
-const tabs   = { reel: document.getElementById('tab-reel'), code: document.getElementById('tab-code') };
-const reelEl = document.getElementById('reel');
-const slides = [...reelEl.querySelectorAll('.reel-slide')];
-const dotBox = reelEl.querySelector('.reel-dots');
-let slide = 0, reelTimer = null, reelPaused = false;
-
-function showTab(name, focus) {
-    Object.entries(tabs).forEach(([k, t]) => {
-        const on = k === name;
-        t.classList.toggle('active', on);
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
     });
-    reelEl.hidden   = name !== 'reel';
-    hackOut.hidden  = name !== 'code';
-    if (focus) tabs[name].focus();
-}
-Object.entries(tabs).forEach(([k, t]) => {
-    t.addEventListener('click', () => showTab(k));
-    t.addEventListener('keydown', e => {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); showTab(k === 'reel' ? 'code' : 'reel', true); }
-    });
-});
 
-function showSlide(i) {
-    slide = (i + slides.length) % slides.length;
-    slides.forEach((s, j) => {
-        s.classList.toggle('active', j === slide);
-        s.tabIndex = j === slide ? 0 : -1;
-        s.setAttribute('aria-hidden', String(j !== slide));
-    });
-    dotBox.querySelectorAll('button').forEach((d, j) => d.setAttribute('aria-current', String(j === slide)));
-}
-slides.forEach((s, j) => {
-    const d = document.createElement('button');
-    d.type = 'button';
-    d.setAttribute('aria-label', `Show ${s.querySelector('.reel-cap').firstChild.textContent.trim()}`);
-    d.addEventListener('click', () => showSlide(j));
-    dotBox.appendChild(d);
-});
-showSlide(0);
-
-if (!reducedMotion) {
-    reelTimer = setInterval(() => { if (!reelPaused && !reelEl.hidden) showSlide(slide + 1); }, 4000);
-    reelEl.addEventListener('mouseenter', () => { reelPaused = true; });
-    reelEl.addEventListener('mouseleave', () => { reelPaused = false; });
-    reelEl.addEventListener('focusin',    () => { reelPaused = true; });
-    reelEl.addEventListener('focusout',   () => { reelPaused = false; });
+    // arriving at #menu (PRESS START, back button, deep link) puts the cursor on the first item
+    const focusMenuIfTarget = () => { if (location.hash === '#menu') selectItem(0, true); };
+    window.addEventListener('hashchange', focusMenuIfTarget);
+    focusMenuIfTarget();
 }
 
 /* =============================================
-   KEYBOARD — 1-3 navigate, letters hack (over the monitor), Alt×3 / CapsLock×3 popups
+   HUD: on the index it appears once you leave the title screen
    ============================================= */
-const monitor    = document.querySelector('.monitor');
-const popup      = document.getElementById('popup');
-const popupTitle = document.getElementById('popup-title');
-const popupBody  = document.getElementById('popup-body');
-let altCount = 0, capsCount = 0, comboTimer;
-
-function openPopup(granted) {
-    popup.classList.toggle('denied', !granted);
-    popupTitle.textContent = granted ? 'ACCESS GRANTED' : 'ACCESS DENIED';
-    popupBody.innerHTML = granted
-        ? 'Welcome, recruiter. The fastest way in: <a href="mailto:tanshangren07@gmail.com">tanshangren07@gmail.com</a>'
-        : 'Nice try. Caps lock will not get you in. Try <kbd>alt</kbd> three times.';
-    popup.hidden = false;
-    document.getElementById('popup-close').focus();
+const hud = document.querySelector('.hud[data-autohide]');
+if (hud && title && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => {
+        hud.classList.toggle('is-shown', en.intersectionRatio < 0.35);
+    }, { threshold: [0, 0.35, 1] }).observe(title);
+} else if (hud) {
+    hud.classList.add('is-shown');
 }
-function closePopup() { popup.hidden = true; }
-document.getElementById('popup-close').addEventListener('click', closePopup);
-
-function isTyping(e) {
-    const t = e.target;
-    return t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName);
-}
-
-document.addEventListener('keydown', e => {
-    if (isTyping(e)) return;
-
-    if (e.key === 'Escape') { closePopup(); return; }
-
-    clearTimeout(comboTimer);
-    comboTimer = setTimeout(() => { altCount = capsCount = 0; }, 1200);
-    if (e.key === 'Alt')      { if (++altCount === 3)  { altCount = 0;  openPopup(true); }  return; }
-    if (e.key === 'CapsLock') { if (++capsCount === 3) { capsCount = 0; openPopup(false); } return; }
-
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-
-    const nav = { '1': '#home', '2': '#projects', '3': '#skills' };
-    if (nav[e.key]) { location.hash = nav[e.key]; return; }
-
-    // typing while pointing at (or focused in) the monitor flips it to the code tab, hackertyper-style
-    if (monitor.matches(':hover, :focus-within') && e.key.length === 1 && e.key !== ' ') {
-        if (hackOut.hidden) showTab('code');
-        hackType(3 + Math.floor(Math.random() * 4));
-    }
-});
 
 /* =============================================
-   LAZY YOUTUBE EMBED (click thumbnail → load iframe)
+   CLICK-TO-LOAD PLAYERS (itch.io builds, YouTube)
+   Nothing third-party loads until the visitor asks for it.
    ============================================= */
-document.querySelectorAll('.video-thumb').forEach(thumb => {
-    thumb.addEventListener('click', () => {
+document.querySelectorAll('[data-embed]').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const box = btn.closest('.embed');
         const iframe = document.createElement('iframe');
-        iframe.src = `https://www.youtube-nocookie.com/embed/${thumb.dataset.vid}?autoplay=1&rel=0`;
-        iframe.title = thumb.getAttribute('aria-label').replace(/^Play /, '');
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.src = btn.dataset.embed;
+        iframe.title = btn.dataset.title || 'Embedded player';
+        iframe.allow = 'autoplay; fullscreen; gamepad; encrypted-media; picture-in-picture';
         iframe.allowFullscreen = true;
-        thumb.replaceWith(iframe);
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.replaceChildren(iframe);
         iframe.focus();
     });
 });
 
 /* =============================================
-   TRAILER BUTTON — swaps a card's silent loop for the full YouTube trailer
-   ============================================= */
-document.querySelectorAll('.trailer-btn[data-vid]').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const media  = btn.parentElement;
-        const iframe = document.createElement('iframe');
-        iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.vid}?autoplay=1&rel=0`;
-        iframe.title = 'Trailer';
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-        iframe.allowFullscreen = true;
-        media.replaceChildren(iframe);
-        iframe.focus();
-    });
-});
-
-/* =============================================
-   SOUND BUTTON — restarts a silent loop with audio and native controls
-   ============================================= */
-document.querySelectorAll('.sound-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const v = btn.parentElement.querySelector('video');
-        v.muted = false;
-        v.controls = true;
-        v.currentTime = 0;
-        v.play().catch(() => {});
-        btn.remove();
-        v.focus();
-    });
-});
-
-/* =============================================
-   LOCAL CLIPS — play while hovered / in view, only load when visible
+   SILENT LOOPS: load and play only while on screen
    ============================================= */
 const clips = document.querySelectorAll('video.clip');
-if (reducedMotion) clips.forEach(v => { v.controls = true; });   // no autoplay: let people start it themselves
-if ('IntersectionObserver' in window && !reducedMotion) {
+if (reducedMotion) {
+    clips.forEach(v => { v.controls = true; });   // no autoplay: let people start it themselves
+} else if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
         entries.forEach(({ target, isIntersecting }) => {
             if (isIntersecting) target.play().catch(() => {});
             else target.pause();
         });
-    }, { threshold: 0.6 });
+    }, { threshold: 0.4 });
     clips.forEach(v => io.observe(v));
 }
