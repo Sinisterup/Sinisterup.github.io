@@ -5,12 +5,6 @@ Every striped "ADD" box on the site is listed here, plus a few extras. To fill o
 **Video settings:** MP4 (H.264), 1280 × 720, 30 fps, no sound, under 5 MB each.
 **Posters:** a JPG frame from the clip, 1280 × 720, under 200 KB.
 
-## Needed first
-
-| File | What it is |
-|---|---|
-| `assets/Tan_Shang_Ren_Resume.pdf` | Resume. The SAVE FILE menu item and the download button lead to a missing file until this exists. |
-
 ## Still showing an "ADD" box
 
 Both are on `levels/panda-unexpress.html`.
