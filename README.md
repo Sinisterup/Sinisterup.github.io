@@ -1,12 +1,15 @@
 # sinisterup.github.io
 
-Portfolio site for Tan Shang Ren — gameplay programmer (Unity, Unreal Engine, VR).
-Live at https://sinisterup.github.io/
+Portfolio of Tan Shang Ren, Game Developer. Live at https://sinisterup.github.io/
 
-Plain static site: `index.html`, `style.css`, `main.js`, `favicon.svg` and `Images/`. No build step.
+Plain static site on GitHub Pages. No build step and no dependencies.
 
-- Pages are hash routes (`#home`, `#projects`, `#skills`).
-- Projects: three featured case studies, then a smaller archive grid. Unreal cards are in the HTML with `hidden` until their clips exist.
-- Keys: `1`–`3` switch pages, `4` opens email, typing on the home page flips the hero monitor to its code tab,
-  `Alt` ×3 / `Caps Lock` ×3 open the access popups, `Esc` closes them.
-- Preview locally with any static server, e.g. `npx serve .`
+- `index.html`: title screen, main menu, Level Select, Character (about), Inventory (skills), Save File (resume), Contact
+- `levels/`: one page per featured project, all using the same layout
+- `style.css`, `main.js`: shared by every page
+- `assets/projects/<slug>/`: media for each project
+- `MEDIA_TODO.md`: files still to add, with filenames and sizes
+
+The menu works with arrow keys and Enter, mouse, or touch. Everything still works with JavaScript turned off, apart from the silent clips and the click-to-load players.
+
+To preview locally, run any static server from this folder, for example `npx serve .`

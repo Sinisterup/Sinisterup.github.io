@@ -92,6 +92,15 @@ if (hud && title && 'IntersectionObserver' in window) {
    CLICK-TO-LOAD PLAYERS (itch.io builds, YouTube)
    Nothing third-party loads until the visitor asks for it.
    ============================================= */
+// itch.io builds have a fixed canvas size, so the player keeps that size and is scaled to the box
+function fitPlayer(box, iframe, w, h) {
+    box.style.aspectRatio = `${w} / ${h}`;
+    Object.assign(iframe.style, { width: `${w}px`, height: `${h}px`, maxWidth: 'none', transformOrigin: '0 0' });
+    const fit = () => { iframe.style.transform = `scale(${box.clientWidth / w})`; };
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
+}
+
 document.querySelectorAll('[data-embed]').forEach(btn => {
     btn.addEventListener('click', () => {
         const box = btn.closest('.embed');
@@ -102,6 +111,7 @@ document.querySelectorAll('[data-embed]').forEach(btn => {
         iframe.allowFullscreen = true;
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';
         box.replaceChildren(iframe);
+        if (btn.dataset.size) fitPlayer(box, iframe, ...btn.dataset.size.split('x').map(Number));
         iframe.focus();
     });
 });
