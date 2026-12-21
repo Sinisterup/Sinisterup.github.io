@@ -96,18 +96,41 @@
                     </figure>
                 </div>
 
-                <h3>Level layout</h3>
-                <figure class="media">
-                    <div class="ph ph--wide" role="img" aria-label="Placeholder for a Bang! Goes the Ants level layout">
-                        <strong>Add: level layout</strong>
-                        <span>A zoomed-out editor view of one level, with bombs, scrap, ants and the way down marked. <code>assets/projects/bang-goes-the-ants/bang-level-layout.png</code></span>
-                    </div>
-                </figure>
+                <h3>Level layouts</h3>
+                <p>I built three levels as tile maps. Each one is 35 × 40 tiles with 7 bombs and 5 ant spawns. Kill enough ants and the blue floor at the bottom opens, dropping you into the next level.</p>
+                <div class="media-grid media-grid--3">
+                    <figure>
+                        <div class="frame"><img src="../assets/projects/bang-goes-the-ants/bang-level1.svg" alt="Level 1 map: a cave that zigzags down through breakable blocks to an exit in the floor" width="420" height="480" loading="lazy"></div>
+                        <figcaption>Level 1</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="frame"><img src="../assets/projects/bang-goes-the-ants/bang-level2.svg" alt="Level 2 map: a symmetrical cave that splits round a central column" width="420" height="480" loading="lazy"></div>
+                        <figcaption>Level 2</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="frame"><img src="../assets/projects/bang-goes-the-ants/bang-level3.svg" alt="Level 3 map: winding tunnels with several pockets on each side" width="420" height="480" loading="lazy"></div>
+                        <figcaption>Level 3</figcaption>
+                    </figure>
+                </div>
+                <ul class="map-key">
+                    <li><span class="key key--solid"></span>Solid block</li>
+                    <li><span class="key key--soft"></span>Block a bomb can break</li>
+                    <li><span class="key key--bomb"></span>Bomb</li>
+                    <li><span class="key key--ant"></span>Ant spawn</li>
+                    <li><span class="key key--exit"></span>Floor that opens</li>
+                </ul>
 
-                <h3>What changed after testing</h3>
-                <div class="ph ph--link">
-                    <strong>Add: one design change</strong>
-                    <span>What testers struggled with during the jam, what you changed in the levels or UI, and why. Two or three sentences.</span>
+                <h3>First pass to final</h3>
+                <p>My first Level 3 was a room of flat platforms. It worked as a platformer, but only 16 blocks could be broken, so bombs had almost nothing to dig through. The final version is a cave with 379 breakable blocks. Every block you blow up also drops a brick you can throw.</p>
+                <div class="media-grid media-grid--2 media-grid--narrow">
+                    <figure>
+                        <div class="frame"><img src="../assets/projects/bang-goes-the-ants/bang-level3-first.svg" alt="First pass of Level 3: four rows of flat platforms joined by small steps, with hardly any breakable blocks" width="468" height="372" loading="lazy"></div>
+                        <figcaption>First pass, 9 December: 16 breakable blocks.</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="frame"><img src="../assets/projects/bang-goes-the-ants/bang-level3.svg" alt="Final Level 3: a cave carved out of breakable blocks" width="420" height="480" loading="lazy"></div>
+                        <figcaption>Final, 12 December: 379 breakable blocks.</figcaption>
+                    </figure>
                 </div>
             </section>
 

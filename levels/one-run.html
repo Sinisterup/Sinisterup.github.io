@@ -48,7 +48,7 @@
 
             <!-- 1. Hero media -->
             <div class="hero-media embed hero-media--contain">
-                <img src="https://img.itch.zone/aW1nLzMwMzY5NTM0LnBuZw==/original/Fj08Tt.png" alt="One Run cover: five card backs in red, pink, blue, green and orange under the line 'One run a day. Same for everyone.'" width="630" height="500">
+                <img src="../assets/projects/one-run/one-run-cover.jpg" alt="One Run cover: five card backs in red, pink, blue, green and orange under the line 'One run a day. Same for everyone.'" width="630" height="500">
                 <button class="btn btn--primary embed-play" type="button" data-embed="https://itch.io/embed-upload/21605400?color=17181b" data-size="1280x758" data-title="One Run, playable in the browser">Play in browser <span class="arrow" aria-hidden="true"></span></button>
             </div>
             <p class="player-note">Best on a computer with a mouse. Not loading? <a href="https://sinisterup.itch.io/one-run" target="_blank" rel="noopener">Play it on itch.io<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
@@ -57,7 +57,7 @@
             <dl class="stats-panel">
                 <div><dt>Role</dt><dd>Game designer, lead engineer (game logic)</dd></div>
                 <div><dt>Team</dt><dd>4: 2 developers, 2 artists</dd></div>
-                <div><dt>Duration</dt><dd>24 Aug – 6 Sep 2026</dd></div>
+                <div><dt>Duration</dt><dd>Aug – Sep 2026, updated Dec 2026</dd></div>
                 <div><dt>Engine</dt><dd>Unity 6, C#</dd></div>
                 <div><dt>Platform</dt><dd>Web browser (WebGL)</dd></div>
             </dl>
@@ -83,24 +83,37 @@
             <section class="block prose" aria-labelledby="process">
                 <h2 class="block-title" id="process">Process: from prototype to release</h2>
                 <h3>Prototype first</h3>
-                <p>One Run started as an HTML prototype. We then ported it to C# in Unity 6 and had it built in two weeks.</p>
+                <p>One Run started as an HTML prototype. We then ported it to Unity 6 and had it out on itch.io within five weeks.</p>
 
                 <h3>Same seed, same result</h3>
                 <p>Everyone plays the same seed, so the rules have to give the same answer every time. The C# version was checked against test files until every result matched exactly.</p>
 
                 <h3>What changed after testing</h3>
-                <div class="ph ph--link">
-                    <strong>Add: one design change</strong>
-                    <span>What players did in a playtest, what you changed, and what happened next. Two or three sentences, with before and after screenshots if you have them.</span>
+                <p>After release, I collected what friends did when they played and went through the live build myself. The problems were clear, so I designed the December update around them.</p>
+                <div class="table-scroll" role="region" aria-label="One Run playtest findings and fixes" tabindex="0">
+                    <table class="compare">
+                        <thead>
+                            <tr><th scope="col">Problem</th><th scope="col">What I saw</th><th scope="col">What changed</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">Tutorial</th><td>Players skipped it, or played it without reading</td><td>Your first Play is now a practice fight with four one-line prompts</td></tr>
+                            <tr><th scope="row">Fight screen</th><td>The number that matters, how much damage gets through, was small text in a corner</td><td>The enemy's next move sits right under its health, and the cards are bigger</td></tr>
+                            <tr><th scope="row">Deck</th><td>Cards felt random from one fight to the next</td><td>Your deck is now a queue that carries on between fights, so planning ahead pays off</td></tr>
+                            <tr><th scope="row">Refreshing</th><td>Reloading the page lost your one scored run of the day</td><td>The game saves after every action and picks up where you left off</td></tr>
+                        </tbody>
+                    </table>
                 </div>
 
-                <figure class="media">
-                    <div class="ph" role="img" aria-label="Placeholder for a One Run gameplay clip">
-                        <strong>Add: 15 s gameplay clip</strong>
-                        <span>Playing a hand and scoring, muted, under 5 MB. <code>assets/projects/one-run/one-run-gameplay.mp4</code> + poster <code>one-run-gameplay.jpg</code></span>
-                    </div>
-                    <figcaption>One turn of a daily run.</figcaption>
-                </figure>
+                <div class="media-grid media-grid--2">
+                    <figure>
+                        <div class="frame"><img src="../assets/projects/one-run/one-run-fight-before.jpg" alt="September fight screen: small cards in a panel at the bottom, and the enemy move written as small text on the right" width="1280" height="720" loading="lazy"></div>
+                        <figcaption>Before, September. The enemy's move is a note off to the side.</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="frame"><img src="../assets/projects/one-run/one-run-fight-after.jpg" alt="December fight screen: enemy health and intent together in one box, a red glow behind the enemy and bigger cards" width="1280" height="720" loading="lazy"></div>
+                        <figcaption>After, a December test build. Threat, health and hand all read at a glance.</figcaption>
+                    </figure>
+                </div>
             </section>
 
             <!-- 7. Results -->
@@ -108,7 +121,7 @@
                 <h2 class="block-title" id="results">Results</h2>
                 <div class="metrics">
                     <div class="metric"><p class="metric-value">4.8 / 5</p><p class="metric-label">Average itch.io rating, from 8 ratings (December 2026)</p></div>
-                    <div class="metric"><p class="metric-value">2 weeks</p><p class="metric-label">Build time, 24 Aug – 6 Sep 2026</p></div>
+                    <div class="metric"><p class="metric-value">5 weeks</p><p class="metric-label">From HTML prototype to release on itch.io</p></div>
                     <div class="metric"><p class="metric-value">Released</p><p class="metric-label">Free on itch.io, playable in the browser</p></div>
                 </div>
             </section>

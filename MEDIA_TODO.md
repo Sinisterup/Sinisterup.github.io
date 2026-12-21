@@ -1,7 +1,6 @@
 # Media still to add
 
-Every striped "ADD" box on the site is listed here. Put the file in the folder shown, using the exact filename.
-The pages show the placeholder until its HTML is swapped (see "Swapping a placeholder" below).
+Every striped "ADD" box on the site is listed here, plus a few extras. To fill one, see "Swapping a placeholder" below.
 
 **Video settings:** MP4 (H.264), 1280 × 720, 30 fps, no sound, under 5 MB each.
 **Posters:** a JPG frame from the clip, 1280 × 720, under 200 KB.
@@ -12,46 +11,28 @@ The pages show the placeholder until its HTML is swapped (see "Swapping a placeh
 |---|---|
 | `assets/Tan_Shang_Ren_Resume.pdf` | Resume. The SAVE FILE menu item and the download button lead to a missing file until this exists. |
 
-## Huntline: `assets/projects/huntline/`
+## Still showing an "ADD" box
 
-| File | What to capture | Length / size |
-|---|---|---|
-| `huntline-card.mp4` + `huntline-card.jpg` | Short loop for the Level Select card: wall-run, slide, dash | 8 s |
-| `huntline-movement.mp4` + `huntline-movement.jpg` | Movement montage for the top of the page | 15 s |
-| `huntline-map-before.jpg` | Old map from above, with the islands and void gaps visible | 1600 × 900 |
-| `huntline-map-after.jpg` | New court from the same angle as the before shot | 1600 × 900 |
-| `huntline-courtyard-layout.png` | Top-down Courtyard plan with the 3 tiers, plaza, outer band and main routes marked | 2100 × 900 |
-| `huntline-thoughts.mp4` + `huntline-thoughts.jpg` | The AI's on-screen thoughts updating during a chase | 10–15 s |
-| `huntline-training-chart.png` | ML-Agents reward or fall rate over the 10M steps | 1600 × 900 |
-| A link | Gameplay video or build, once one is public | |
+Both are on `levels/panda-unexpress.html`.
 
-## One Run: `assets/projects/one-run/`
+| What | Detail |
+|---|---|
+| One design change after testing | What players did in the headset, what you changed, what happened next. 2-3 sentences |
+| One result | A playtest number, a player quote, a showcase or a grade. 1-2 sentences |
 
-| File | What to capture | Length / size |
-|---|---|---|
-| `one-run-gameplay.mp4` + `one-run-gameplay.jpg` | Playing a hand and scoring | 15 s |
-| Text | One design change made after playtesting: what players did, what changed, what happened | 2–3 sentences |
+## Nice to have
 
-## Bang! Goes the Ants: `assets/projects/bang-goes-the-ants/`
-
-| File | What to capture | Length / size |
-|---|---|---|
-| `bang-level-layout.png` | Zoomed-out editor view of one level, with bombs, scrap, ants and the way down marked | 2100 × 900 |
-| Text | One design change made after testing during the jam | 2–3 sentences |
-
-## Panda Unexpress: `assets/projects/panda-unexpress/`
-
-| File | What to capture | Length / size |
-|---|---|---|
-| `panda-pour.mp4` + `panda-pour.jpg` | One full pour in the headset: pull, fill, release, seal | 10 s |
-| Text | One design change made after testing | 2–3 sentences |
-| Text | One result: a playtest number, a player quote, a showcase or a grade | 1–2 sentences |
+| File | What it would add |
+|---|---|
+| `assets/projects/one-run/one-run-gameplay.mp4` + `.jpg` | 15 s of a fight in the live build. The page has screenshots and the playable game for now |
+| `assets/projects/huntline/` | A fresh clip with the debug text in the top-left corner turned off |
+| A link | Huntline gameplay video or build, once one is public |
 
 ## Images loaded from other sites
 
 These work now, but break if the original is removed. Saving local copies is safer.
 
-- One Run cover and the three Bang! screenshots load from itch.io.
+- Three Bang! screenshots load from itch.io.
 - Video thumbnails in "Other work" and the Panda trailer image load from YouTube.
 
 ## Swapping a placeholder
