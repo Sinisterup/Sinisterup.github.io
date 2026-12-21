@@ -1,13 +1,13 @@
 # Media still to add
 
-Every striped "ADD" box on the site is listed here, plus a few extras. To fill one, see "Swapping a placeholder" below.
+What is still missing from the site, plus a few extras. To add a clip or image, see the last section.
 
 **Video settings:** MP4 (H.264), 1280 × 720, 30 fps, no sound, under 5 MB each.
 **Posters:** a JPG frame from the clip, 1280 × 720, under 200 KB.
 
-## Still showing an "ADD" box
+## Still to write
 
-Both are on `levels/panda-unexpress.html`.
+Both are for `levels/panda-unexpress.html`. Their sections are left out of the page until the text exists.
 
 | What | Detail |
 |---|---|
@@ -29,9 +29,9 @@ These work now, but break if the original is removed. Saving local copies is saf
 - Three Bang! screenshots load from itch.io.
 - Video thumbnails in "Other work" and the Panda trailer image load from YouTube.
 
-## Swapping a placeholder
+## Adding a clip or image
 
-Replace the whole `<div class="ph">…</div>` with one of these. Paths start with `../assets/` on level pages and `assets/` on `index.html`.
+Paste one of these where it should go. Paths start with `../assets/` on level pages and `assets/` on `index.html`.
 
 ```html
 <!-- Clip -->
