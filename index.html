@@ -55,7 +55,7 @@
 
                 <nav class="menu" aria-label="Main menu">
                     <ul class="menu-games">
-                        <li><a href="levels/huntline.html">
+                        <li><a href="levels/huntline.html" data-thought="HERD: Steering them to Huntline because that's my game.">
                             <span class="menu-label"><span class="arrow" aria-hidden="true"></span>Huntline</span>
                             <div class="menu-panel">
                                 <div class="menu-media"><video class="menu-clip" muted loop playsinline preload="none" poster="assets/projects/huntline/huntline-card.jpg" width="960" height="540" aria-hidden="true"><source src="assets/projects/huntline/huntline-card.mp4" type="video/mp4"></video></div>
@@ -63,7 +63,7 @@
                                 <dl class="menu-meta"><div><dt>Role</dt><dd>Solo project</dd></div><div><dt>Engine</dt><dd>Unity, C#</dd></div></dl>
                             </div>
                         </a></li>
-                        <li><a href="levels/one-run.html">
+                        <li><a href="levels/one-run.html" data-thought="CUT-OFF: Heading for One Run first because they keep looking at it.">
                             <span class="menu-label"><span class="arrow" aria-hidden="true"></span>One Run</span>
                             <div class="menu-panel">
                                 <div class="menu-media"><img class="menu-whole" src="assets/projects/one-run/one-run-cover.jpg" alt="" width="630" height="500"></div>
@@ -71,7 +71,7 @@
                                 <dl class="menu-meta"><div><dt>Role</dt><dd>Game designer, lead engineer</dd></div><div><dt>Engine</dt><dd>Unity 6, WebGL</dd></div></dl>
                             </div>
                         </a></li>
-                        <li><a href="levels/bang-goes-the-ants.html">
+                        <li><a href="levels/bang-goes-the-ants.html" data-thought="WAIT: Keeping my distance from Bang! because of all the bombs.">
                             <span class="menu-label"><span class="arrow" aria-hidden="true"></span>Bang! Goes the Ants</span>
                             <div class="menu-panel">
                                 <div class="menu-media"><img src="assets/projects/bang-goes-the-ants/bang-cover.jpg" alt="" width="1600" height="884"></div>
@@ -79,7 +79,7 @@
                                 <dl class="menu-meta"><div><dt>Role</dt><dd>UI, level design, SFX, VFX</dd></div><div><dt>Engine</dt><dd>Unity, HTML5</dd></div></dl>
                             </div>
                         </a></li>
-                        <li><a href="levels/panda-unexpress.html">
+                        <li><a href="levels/panda-unexpress.html" data-thought="BAIT: Leaving Panda Unexpress open because bubble tea slows everyone down.">
                             <span class="menu-label"><span class="arrow" aria-hidden="true"></span>Panda Unexpress</span>
                             <div class="menu-panel">
                                 <div class="menu-media"><video class="menu-clip" muted loop playsinline preload="none" poster="assets/projects/panda-unexpress/panda-poster.jpg" width="1280" height="720" aria-hidden="true"><source src="assets/projects/panda-unexpress/panda-loop.mp4" type="video/mp4"></video></div>
@@ -89,11 +89,19 @@
                         </a></li>
                     </ul>
                     <ul class="menu-more">
-                        <li><a href="#about"><span class="menu-label"><span class="arrow" aria-hidden="true"></span>About</span></a></li>
-                        <li><a href="assets/Tan_Shang_Ren_Resume.pdf" download><span class="menu-label"><span class="arrow" aria-hidden="true"></span>Resume<span class="visually-hidden"> (download PDF)</span></span></a></li>
-                        <li><a href="#contact"><span class="menu-label"><span class="arrow" aria-hidden="true"></span>Contact</span></a></li>
+                        <li><a href="#about" data-thought="WAIT: Holding still because they want to know who made me."><span class="menu-label"><span class="arrow" aria-hidden="true"></span>About</span></a></li>
+                        <li><a href="assets/Tan_Shang_Ren_Resume.pdf" download data-thought="CUT-OFF: Blocking the Resume because that's where this ends."><span class="menu-label"><span class="arrow" aria-hidden="true"></span>Resume<span class="visually-hidden"> (download PDF)</span></span></a></li>
+                        <li><a href="#contact" data-thought="HERD: Clearing the path to Contact because I want them to use it."><span class="menu-label"><span class="arrow" aria-hidden="true"></span>Contact</span></a></li>
                     </ul>
                 </nav>
+            </div>
+
+            <!-- The rival (main.js draws it). Screen readers get the note and the button only. -->
+            <span class="tag-pop" aria-hidden="true">TAG</span>
+            <div class="rival-bar">
+                <p class="thought" aria-hidden="true"><span class="thought-word">WAIT</span><span class="thought-text">Watching the menu because they have to pick something.</span></p>
+                <p class="rival-note">Based on the AI in <a href="levels/huntline.html">Huntline</a>. This one is scripted.</p>
+                <div class="rival-ctrl"><span class="rival-tags" aria-hidden="true">Tags 0</span><button class="rival-toggle" type="button">Rival: on</button></div>
             </div>
         </section>
 

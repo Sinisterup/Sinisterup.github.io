@@ -134,8 +134,8 @@ body.has-hud { padding-top: var(--hud-h); }
    ============================================= */
 .first-screen {
     min-height: 100vh; min-height: 100dvh;
-    display: grid; align-items: center;
-    padding: calc(var(--hud-h) + 24px) 20px 40px;
+    display: grid; grid-template-rows: 1fr auto; align-items: center;
+    padding: calc(var(--hud-h) + 24px) 20px 24px;
 }
 .js .first-screen { padding-top: 32px; }   /* with JS the top bar is hidden here */
 .first-inner { position: relative; width: 100%; max-width: 1320px; margin-inline: auto; }
@@ -172,6 +172,46 @@ body.has-hud { padding-top: var(--hud-h); }
 .menu-more a { padding: 12px 0; }
 .menu-more .menu-label { font-size: 16px; }
 
+/* ---------- The rival ----------
+   Layers on the first screen: pictures, then the rival (1), then all text (2). It never takes a click. */
+.first-screen { position: relative; isolation: isolate; }
+.intro, .menu-label, .menu-desc, .menu-meta, .rival-bar { position: relative; z-index: 2; }
+.rival, .tag-pop { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; }
+.rival { width: 14px; height: 14px; background: var(--accent); outline: 2px solid var(--bg); }   /* the edge keeps it visible over orange parts of a clip */
+.tag-pop {
+    padding: 2px 8px; font-family: var(--px); font-size: 16px; line-height: 1.3;
+    color: var(--accent-ink); background: var(--accent);
+    opacity: 0; transition: opacity 200ms var(--ease-out);
+}
+.tag-pop.is-on { opacity: 1; transition-duration: 0ms; }
+
+.rival-bar {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 20px;
+    width: 100%; max-width: 1320px; margin: 24px auto 0;
+}
+html:not(.js) .rival-bar { display: none; }
+.thought {
+    grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 14px; background: var(--paper); font-size: 16px; line-height: 1.5;
+}
+.thought-word { flex: none; font-family: var(--px); color: var(--accent); }
+@media (max-width: 599px) {
+    .thought { flex-wrap: wrap; align-content: center; row-gap: 0; min-height: 92px; }   /* word, then room for two lines, so nothing jumps */
+    .thought-text { flex-basis: 100%; }
+}
+.rival-note { font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.rival-ctrl { display: flex; align-items: center; gap: 16px; font-family: var(--px); font-size: 12px; text-transform: uppercase; }
+.rival-tags { color: var(--ink-2); }
+.rival-toggle { padding: 6px 10px; text-transform: uppercase; border: 2px solid var(--line); }
+.rival-toggle:active { transform: scale(0.97); }
+@media (hover: hover) { .rival-toggle:hover { color: var(--accent); border-color: var(--accent); } }
+
+/* no chasing (touch, reduced motion): it sits still beside its thought */
+.rival-still :is(.rival, .tag-pop, .rival-tags) { display: none; }
+.rival-still .thought::before { content: ""; flex: none; align-self: center; width: 14px; height: 14px; background: var(--accent); }
+.rival-off :is(.rival, .tag-pop) { display: none; }
+.rival-off :is(.thought, .rival-tags) { visibility: hidden; }
+
 /* Wide screen with a mouse: text list on the left, the selected game on the right */
 @media (min-width: 900px) and (hover: hover) {
     .first-screen { --left: clamp(380px, 35vw, 470px); --gap: clamp(36px, 4vw, 64px); padding-inline: 40px; }
@@ -190,6 +230,7 @@ body.has-hud { padding-top: var(--hud-h); }
         display: block; visibility: hidden;
         position: absolute; left: calc(var(--left) + var(--gap)); right: 0;
         top: 0; bottom: 0; height: fit-content; margin-block: auto;
+        max-width: calc((100vh - 290px) * 16 / 9);   /* short windows: shrink the picture, keep everything on screen */
     }
     .menu-desc { margin-top: 24px; font-size: 19px; color: var(--ink); }
     .menu-meta { display: flex; gap: 40px; margin-top: 12px; }
