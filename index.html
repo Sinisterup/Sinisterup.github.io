@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tan Shang Ren | Game Developer</title>
-    <meta name="description" content="Tan Shang Ren, game developer. I build playable prototypes fast, playtest them and redesign from feedback. Unity, Unreal Engine 5 and Meta Quest VR projects.">
+    <title>Tan Shang Ren | Game Designer</title>
+    <meta name="description" content="Tan Shang Ren, game designer. I build a game, play it, find what's wrong and rebuild it. Huntline, One Run, Bang! Goes the Ants and Panda Unexpress.">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="theme-color" content="#0b0b0c">
     <link rel="canonical" href="https://sinisterup.github.io/">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sinisterup.github.io/">
-    <meta property="og:title" content="Tan Shang Ren | Game Developer">
-    <meta property="og:description" content="Playable prototypes, playtested and redesigned. Huntline, One Run, Bang! Goes the Ants and Panda Unexpress.">
+    <meta property="og:title" content="Tan Shang Ren | Game Designer">
+    <meta property="og:description" content="I build a game, play it, find what's wrong and rebuild it. Huntline, One Run, Bang! Goes the Ants and Panda Unexpress.">
     <meta property="og:image" content="https://sinisterup.github.io/assets/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Tan Shang Ren, Game Developer, Press Start">
+    <meta property="og:image:alt" content="Tan Shang Ren, Game Designer, beside a menu of four games with Huntline selected">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -28,14 +28,13 @@
 </head>
 <body>
 
-    <a class="skip-link" href="#levels">Skip to projects</a>
+    <a class="skip-link" href="#levels">Skip to games</a>
 
     <header class="hud" data-autohide>
         <a class="hud-back" href="#menu"><span class="arrow arrow--left" aria-hidden="true"></span>Menu</a>
         <nav class="hud-links" aria-label="Sections">
-            <a href="#levels">Levels</a>
-            <a class="hud-opt" href="#character">About</a>
-            <a class="hud-opt" href="#inventory">Skills</a>
+            <a href="#levels">Games</a>
+            <a href="#about">About</a>
             <a href="#contact">Contact</a>
         </nav>
     </header>
@@ -105,228 +104,115 @@
             </div>
         </section>
 
-        <!-- ===== LEVEL SELECT ===== -->
-        <section class="screen" id="levels" aria-labelledby="levels-title">
+        <!-- ===== GAMES ===== -->
+        <section class="screen" id="levels" aria-labelledby="games-title">
             <span id="projects"></span>
             <div class="wrap">
-                <h2 class="screen-title" id="levels-title">Level select</h2>
-                <p class="screen-intro">Five featured projects. Each level page shows what the game is, what I did, how I made it and what came out of it.</p>
-
+                <h2 class="screen-title" id="games-title">Games</h2>
                 <ul class="levels screen-body">
                     <li class="level level--hero">
-                        <a class="level-card" href="levels/huntline.html">
-                            <div class="level-media">
-                                <video class="clip" muted loop playsinline preload="none" poster="assets/projects/huntline/huntline-card.jpg" width="960" height="540" aria-label="Huntline gameplay: sliding through a tunnel and tagging the red AI rival">
-                            <source src="assets/projects/huntline/huntline-card.mp4" type="video/mp4">
-                        </video>
-                            </div>
+                        <article class="level-card">
+                            <div class="level-media"><video class="clip" muted loop playsinline preload="none" poster="assets/projects/huntline/huntline-card.jpg" width="960" height="540" aria-label="Huntline gameplay: sliding through a tunnel and tagging the red AI rival"><source src="assets/projects/huntline/huntline-card.mp4" type="video/mp4"></video></div>
                             <div class="level-body">
-                                <span class="level-num">Level 1</span>
-                                <h3 class="level-name">Huntline</h3>
-                                <p class="level-genre">First-person parkour chase-tag against an AI rival that shows its thinking.</p>
-                                <dl class="level-meta">
-                                    <div><dt>Role</dt><dd>Solo developer</dd></div>
-                                    <div><dt>Team</dt><dd>Solo</dd></div>
-                                    <div><dt>Engine</dt><dd>Unity, C#</dd></div>
-                                    <div><dt>Year</dt><dd>2026–2027</dd></div>
+                                <p class="level-genre">Parkour chase-tag</p>
+                                <h3 class="level-name"><a href="levels/huntline.html">Huntline</a></h3>
+                                <p class="level-role">Solo project</p>
+                                <dl class="short-list">
+                                    <div><dt>Problem</dt><dd>The first map was separate islands with too few routes.</dd></div>
+                                    <div><dt>What I changed</dt><dd>I rebuilt it as one connected court, then kept playing it and rebuilding it, up to version 5.</dd></div>
+                                    <div><dt>Where it stands</dt><dd>Almost every spot on the floor has 3 or more ways out, checked by a script. Next is testing with other players.</dd></div>
                                 </dl>
-                                <span class="level-go">Enter level <span class="arrow" aria-hidden="true"></span></span>
+                                <span class="level-go" aria-hidden="true">Game page <span class="arrow"></span></span>
                             </div>
-                        </a>
+                        </article>
                     </li>
-
                     <li class="level">
-                        <a class="level-card" href="levels/one-run.html">
-                            <div class="level-media">
-                                <img src="assets/projects/one-run/one-run-cover.jpg" alt="One Run cover: five card backs in red, pink, blue, green and orange under the line 'One run a day. Same for everyone.'" width="630" height="500" loading="lazy" style="object-fit:contain">
-                            </div>
+                        <article class="level-card">
+                            <div class="level-media"><img class="whole" src="assets/projects/one-run/one-run-cover.jpg" alt="One Run cover: five card backs in red, pink, blue, green and orange under the line 'One run a day. Same for everyone.'" width="630" height="500" loading="lazy"></div>
                             <div class="level-body">
-                                <span class="level-num">Level 2</span>
-                                <h3 class="level-name">One Run</h3>
-                                <p class="level-genre">Daily-challenge deckbuilder. One seeded run a day, the same for everyone.</p>
-                                <dl class="level-meta">
-                                    <div><dt>Role</dt><dd>Game designer, lead engineer</dd></div>
-                                    <div><dt>Team</dt><dd>4</dd></div>
-                                    <div><dt>Engine</dt><dd>Unity 6, WebGL</dd></div>
-                                    <div><dt>Year</dt><dd>2026</dd></div>
+                                <p class="level-genre">Daily-challenge deckbuilder</p>
+                                <h3 class="level-name"><a href="levels/one-run.html">One Run</a></h3>
+                                <p class="level-role">Game designer, lead engineer. Team of 4.</p>
+                                <dl class="short-list">
+                                    <div><dt>Problem</dt><dd>Players skipped the tutorial, and the most important number was small text in a corner.</dd></div>
+                                    <div><dt>What I changed</dt><dd>The first Play is now a practice fight, and the enemy's next move sits right under its health.</dd></div>
+                                    <div><dt>Where it stands</dt><dd>Free on itch.io, rated 4.8 out of 5 from 8 ratings (December 2026).</dd></div>
                                 </dl>
-                                <span class="level-go">Enter level <span class="arrow" aria-hidden="true"></span></span>
+                                <span class="level-go" aria-hidden="true">Game page <span class="arrow"></span></span>
                             </div>
-                        </a>
+                        </article>
                     </li>
-
                     <li class="level">
-                        <div class="level-card level-card--locked">
-                            <div class="lock-screen">
-                                <span class="lock-icon" aria-hidden="true"></span>
-                                <span class="lock-label">Locked level: NDA</span>
-                                <span class="lock-note">No screenshots or details. The client's work stays with the client.</span>
-                            </div>
+                        <article class="level-card">
+                            <div class="level-media"><img src="assets/projects/bang-goes-the-ants/bang-cover.jpg" alt="Bang! Goes the Ants: the player in a hazmat suit leaps over a bomb exploding among crates and ants in an underground cave" width="1600" height="884" loading="lazy"></div>
                             <div class="level-body">
-                                <span class="level-num">Level 3</span>
-                                <h3 class="level-name">ST Engineering VR Simulator</h3>
-                                <p class="level-genre">NYP final-year industry project. I led the programming and we delivered everything the client asked for in 3–4 weeks. The client was satisfied.</p>
-                                <dl class="level-meta">
-                                    <div><dt>Role</dt><dd>Lead programmer</dd></div>
-                                    <div><dt>Team</dt><dd>3 programmers, 3 artists</dd></div>
-                                    <div><dt>Platform</dt><dd>VR</dd></div>
-                                    <div><dt>Year</dt><dd>Early 2026</dd></div>
+                                <p class="level-genre">2D action platformer</p>
+                                <h3 class="level-name"><a href="levels/bang-goes-the-ants.html">Bang! Goes the Ants</a></h3>
+                                <p class="level-role">UI, level design, SFX, VFX. Team of 5.</p>
+                                <dl class="short-list">
+                                    <div><dt>Problem</dt><dd>My first Level 3 had only 16 breakable blocks, so bombs had almost nothing to dig through.</dd></div>
+                                    <div><dt>What I changed</dt><dd>I rebuilt it as a cave with 379 breakable blocks.</dd></div>
+                                    <div><dt>Where it stands</dt><dd>Finished in a one-week jam and playable in the browser.</dd></div>
                                 </dl>
+                                <span class="level-go" aria-hidden="true">Game page <span class="arrow"></span></span>
                             </div>
-                        </div>
+                        </article>
                     </li>
-
-                    <li class="level">
-                        <a class="level-card" href="levels/bang-goes-the-ants.html">
-                            <div class="level-media">
-                                <img src="assets/projects/bang-goes-the-ants/bang-cover.jpg" alt="Bang! Goes the Ants: the player in a hazmat suit leaps over a bomb exploding among crates and ants in an underground cave" width="1600" height="884" loading="lazy">
-                            </div>
-                            <div class="level-body">
-                                <span class="level-num">Level 4</span>
-                                <h3 class="level-name">Bang! Goes the Ants</h3>
-                                <p class="level-genre">2D action platformer. Dig deeper and survive waves of ants. Made in a week-long jam.</p>
-                                <dl class="level-meta">
-                                    <div><dt>Role</dt><dd>UI, level design, SFX, VFX</dd></div>
-                                    <div><dt>Team</dt><dd>5</dd></div>
-                                    <div><dt>Engine</dt><dd>Unity, HTML5</dd></div>
-                                    <div><dt>Year</dt><dd>2026</dd></div>
-                                </dl>
-                                <span class="level-go">Enter level <span class="arrow" aria-hidden="true"></span></span>
-                            </div>
-                        </a>
-                    </li>
-
                     <li class="level" id="p-panda">
-                        <a class="level-card" href="levels/panda-unexpress.html">
-                            <div class="level-media">
-                                <video class="clip" muted loop playsinline preload="none" poster="assets/projects/panda-unexpress/panda-poster.jpg" width="1280" height="720" aria-label="Panda Unexpress gameplay loop: mixing drinks, pouring tea from the spigot and serving customers in VR">
-                                    <source src="assets/projects/panda-unexpress/panda-loop.mp4" type="video/mp4">
-                                </video>
-                            </div>
+                        <article class="level-card">
+                            <div class="level-media"><video class="clip" muted loop playsinline preload="none" poster="assets/projects/panda-unexpress/panda-poster.jpg" width="1280" height="720" aria-label="Panda Unexpress gameplay loop: mixing drinks, pouring tea from the spigot and serving customers in VR"><source src="assets/projects/panda-unexpress/panda-loop.mp4" type="video/mp4"></video></div>
                             <div class="level-body">
-                                <span class="level-num">Level 5</span>
-                                <h3 class="level-name">Panda Unexpress</h3>
-                                <p class="level-genre">VR bubble-tea shop with physical drink stations and voice commands.</p>
-                                <dl class="level-meta">
-                                    <div><dt>Role</dt><dd>Lead developer</dd></div>
-                                    <div><dt>Team</dt><dd>5</dd></div>
-                                    <div><dt>Engine</dt><dd>Unity, Meta Quest</dd></div>
-                                    <div><dt>Year</dt><dd>2026</dd></div>
+                                <p class="level-genre">VR bubble-tea shop</p>
+                                <h3 class="level-name"><a href="levels/panda-unexpress.html">Panda Unexpress</a></h3>
+                                <p class="level-role">Lead developer. Team of 5.</p>
+                                <dl class="short-list">
+                                    <div><dt>Problem</dt><dd>Most people aren't used to moving around in VR.</dd></div>
+                                    <div><dt>What I designed</dt><dd>The shop fits inside a small real room, so you walk between the stations yourself.</dd></div>
+                                    <div><dt>Where it stands</dt><dd>A complete shop loop, shown in the trailer.</dd></div>
                                 </dl>
-                                <span class="level-go">Enter level <span class="arrow" aria-hidden="true"></span></span>
+                                <span class="level-go" aria-hidden="true">Game page <span class="arrow"></span></span>
                             </div>
-                        </a>
+                        </article>
                     </li>
                 </ul>
-
-                <h3 class="sub-title" id="other-work">Other work</h3>
-                <ul class="other-list">
-                    <li class="other-item" id="p-skypiea">
-                        <img class="other-thumb" src="https://i.ytimg.com/vi/Xnp_DdjP0s4/mqdefault.jpg" alt="Skypiea: wrecked flying ships drifting through clouds at sunset" width="320" height="180" loading="lazy">
-                        <div>
-                            <h3>Skypiea</h3>
-                            <p>3D action platformer with grappling and a two-phase boss. 10 days, team of 4, lead developer.</p>
-                            <a class="other-link" href="https://www.youtube.com/watch?v=Xnp_DdjP0s4" target="_blank" rel="noopener">Watch<span class="visually-hidden"> Skypiea on YouTube (opens in a new tab)</span> <span class="arrow" aria-hidden="true"></span></a>
-                        </div>
-                    </li>
-                    <li class="other-item" id="p-shaders">
-                        <img class="other-thumb" src="assets/projects/unity-shaders/shaders-poster.jpg" alt="Unity shaders: a character lit by custom lighting in a tiled room" width="1280" height="720" loading="lazy">
-                        <div>
-                            <h3>Unity Shaders</h3>
-                            <p>Lighting, shadows and water, written by hand in HLSL. Solo.</p>
-                            <a class="other-link" href="https://www.youtube.com/watch?v=kpK-cU0JMpU" target="_blank" rel="noopener">Watch<span class="visually-hidden"> Unity Shaders on YouTube (opens in a new tab)</span> <span class="arrow" aria-hidden="true"></span></a>
-                        </div>
-                    </li>
-                    <li class="other-item" id="p-thirdperson">
-                        <img class="other-thumb" src="https://i.ytimg.com/vi/OtHuZgdPUAg/mqdefault.jpg" alt="Third-person combat prototype: a hooded fighter mid-swing" width="320" height="180" loading="lazy">
-                        <div>
-                            <h3>Third-Person Combat</h3>
-                            <p>Melee combos, blocks and parries, plus custom glitch, snow and sonar shaders. Solo, Unity.</p>
-                            <a class="other-link" href="https://www.youtube.com/watch?v=OtHuZgdPUAg" target="_blank" rel="noopener">Watch<span class="visually-hidden"> Third-Person Combat on YouTube (opens in a new tab)</span> <span class="arrow" aria-hidden="true"></span></a>
-                        </div>
-                    </li>
-                    <li class="other-item" id="p-fps">
-                        <img class="other-thumb" src="https://i.ytimg.com/vi/PITdSb0FITk/mqdefault.jpg" alt="First-person shooter prototype in Unity" width="320" height="180" loading="lazy">
-                        <div>
-                            <h3>First-Person Shooter</h3>
-                            <p>Run, jump, wall-run and slide, with a raycast gun, a physics gun and homing missiles. Solo, Unity.</p>
-                            <a class="other-link" href="https://www.youtube.com/watch?v=PITdSb0FITk" target="_blank" rel="noopener">Watch<span class="visually-hidden"> First-Person Shooter on YouTube (opens in a new tab)</span> <span class="arrow" aria-hidden="true"></span></a>
-                        </div>
-                    </li>
-                    <li class="other-item" id="p-codeway">
-                        <img class="other-thumb" src="https://i.ytimg.com/vi/z3ICHHIX5F0/mqdefault.jpg" alt="Codeway Runners: a three-lane mobile runner" width="320" height="180" loading="lazy">
-                        <div>
-                            <h3>Codeway Runners</h3>
-                            <p>Three-lane runner with quick-time events, roguelike upgrades and a leaderboard. Lead developer, team of 2.</p>
-                            <a class="other-link" href="https://www.youtube.com/watch?v=z3ICHHIX5F0" target="_blank" rel="noopener">Watch<span class="visually-hidden"> Codeway Runners on YouTube (opens in a new tab)</span> <span class="arrow" aria-hidden="true"></span></a>
-                        </div>
-                    </li>
-                    <li class="other-item" id="p-aisim">
-                        <img class="other-thumb" src="https://i.ytimg.com/vi/fq-YCfh8Bwo/mqdefault.jpg" alt="2D AI simulation: red and blue units on a procedurally generated tile map" width="320" height="180" loading="lazy">
-                        <div>
-                            <h3>2D AI Simulation</h3>
-                            <p>Two AI teams fight under fog of war, with state machines and A* pathfinding. Solo, C++ and OpenGL.</p>
-                            <a class="other-link" href="https://www.youtube.com/watch?v=fq-YCfh8Bwo" target="_blank" rel="noopener">Watch<span class="visually-hidden"> 2D AI Simulation on YouTube (opens in a new tab)</span> <span class="arrow" aria-hidden="true"></span></a>
-                        </div>
-                    </li>
-                    <li class="other-item" id="p-studycompanion">
-                        <span class="other-thumb other-thumb--nda" aria-hidden="true">NDA</span>
-                        <div>
-                            <h3>AI Study Companion</h3>
-                            <p>Study app with an AI tutor and a desktop companion, built in React, TypeScript and Python. Curtin University internship, Jul–Aug 2026. Under NDA, so no screenshots.</p>
-                        </div>
-                    </li>
-                    <li class="other-item" id="p-cardboard">
-                        <img class="other-thumb" src="assets/projects/cardboard-dci/cardboard-poster.jpg" alt="Cardboard DCI ident: a hand-made cardboard world" width="1280" height="720" loading="lazy">
-                        <div>
-                            <h3>Cardboard DCI</h3>
-                            <p>10-second ident where a computer screen turns into a cardboard world. Video editor, DaVinci Resolve.</p>
-                            <a class="other-link" href="assets/projects/cardboard-dci/cardboard-ident.mp4">Watch<span class="visually-hidden"> the Cardboard DCI ident (MP4, with sound)</span> <span class="arrow" aria-hidden="true"></span></a>
-                        </div>
-                    </li>
-                    <li class="other-item" id="p-lego">
-                        <img class="other-thumb" src="assets/projects/lego-dci/lego-poster.jpg" alt="Lego DCI ident: minifigures building the DCI letters out of bricks" width="720" height="720" loading="lazy">
-                        <div>
-                            <h3>Lego DCI</h3>
-                            <p>Stop-motion ident of Lego minifigures building the DCI letters. Video editor, DaVinci Resolve.</p>
-                            <a class="other-link" href="assets/projects/lego-dci/lego-ident.mp4">Watch<span class="visually-hidden"> the Lego DCI ident (MP4, with sound)</span> <span class="arrow" aria-hidden="true"></span></a>
-                        </div>
-                    </li>
-                </ul>
+                <p class="archive-link"><a class="btn" href="archive.html">Archive: 8 more projects <span class="arrow" aria-hidden="true"></span></a></p>
             </div>
         </section>
 
-        <!-- ===== CHARACTER (About) ===== -->
-        <section class="screen" id="character" aria-labelledby="character-title">
-            <span id="about"></span>
+        <!-- ===== ABOUT ===== -->
+        <section class="screen" id="about" aria-labelledby="about-title">
+            <span id="character"></span><span id="inventory"></span><span id="skills"></span>
             <div class="wrap">
-                <h2 class="screen-title" id="character-title">Character</h2>
-                <div class="char-grid screen-body">
-                    <aside class="sheet" aria-label="Character sheet">
-                        <img class="sheet-photo" src="assets/profile.jpg" alt="Portrait of Tan Shang Ren" width="400" height="400">
-                        <div class="sheet-head">
-                            <p class="sheet-name">Tan Shang Ren</p>
-                            <p class="sheet-class">Class: Game Developer</p>
-                        </div>
-                        <dl class="sheet-stats">
-                            <div><dt>Training</dt><dd>Diploma in Game Development &amp; Technology, Nanyang Polytechnic</dd></div>
-                            <div><dt>GPA</dt><dd>3.55</dd></div>
-                            <div><dt>Main</dt><dd>Unity and C#</dd></div>
-                            <div><dt>Special</dt><dd>Prototype fast, playtest, redesign</dd></div>
-                        </dl>
-                    </aside>
-
+                <h2 class="screen-title" id="about-title">About</h2>
+                <div class="about-top screen-body">
+                    <img class="about-photo" src="assets/profile.jpg" alt="Portrait of Tan Shang Ren" width="400" height="400" loading="lazy">
                     <div class="bio">
                         <p class="bio-lead">I build playable prototypes fast, put them in front of players, and redesign from what I see.</p>
-                        <p>I love competitive games and games built around one interesting mechanic, so that's what I make. On team projects I'm usually the one holding the code together: lead developer on Panda Unexpress and Skypiea, lead programmer on an ST Engineering VR simulator, and game designer and lead engineer on One Run.</p>
-                        <p>I'm open to full-time game developer and game designer roles.</p>
+                        <p>I love competitive games and games built around one interesting mechanic, so that's what I make. I designed One Run and Huntline, and led development on Panda Unexpress and Skypiea.</p>
+                        <p>I'm looking for game design roles. I graduate in March 2027, then serve National Service.</p>
+                    </div>
+                </div>
 
+                <div class="about-grid">
+                    <div>
+                        <h3>Experience</h3>
+                        <ul class="bio-list">
+                            <li><strong>Curtin University internship</strong> <span class="when">(Jul – Aug 2026)</span><br>Study app with an AI tutor and a desktop companion, built in React, TypeScript and Python. Under NDA, so no screenshots.</li>
+                            <li><strong>ST Engineering VR simulator</strong> <span class="when">(Early 2026)</span><br>NYP final-year industry project with 3 programmers and 3 artists. I led the programming and we delivered everything the client asked for in 3–4 weeks. The client was satisfied. Under NDA, so no screenshots or details.</li>
+                        </ul>
                         <h3>Education</h3>
                         <ul class="bio-list">
-                            <li>Diploma in Game Development &amp; Technology, Nanyang Polytechnic <span class="when">(2024–2027)</span>. GPA 3.55.</li>
+                            <li>Diploma in Game Development &amp; Technology, Nanyang Polytechnic <span class="when">(2024 – 2027)</span>. GPA 3.55.</li>
                         </ul>
-
-                        <h3>Side quests (CCAs)</h3>
+                    </div>
+                    <div>
+                        <h3>Skills</h3>
+                        <dl class="skills">
+                            <div><dt>Game design</dt><dd>Core loops, level design, greyboxing, playtesting, design documents</dd></div>
+                            <div><dt>Engines and tools</dt><dd>Unity, Unreal Engine 5, Meta Quest VR, Git, Figma, DaVinci Resolve</dd></div>
+                            <div><dt>Programming and AI</dt><dd>C#, C++, Python, TypeScript, React, ML-Agents, A* pathfinding</dd></div>
+                        </dl>
+                        <h3>Activities</h3>
                         <ul class="bio-list">
                             <li>Logistics Secretary, StageArts Drama &amp; Theatre Management Club <span class="when">(Apr 2025 – Mar 2026)</span></li>
                             <li>Student Mentor, SDM Freshmen Orientation 2025</li>
@@ -337,71 +223,15 @@
             </div>
         </section>
 
-        <!-- ===== INVENTORY (Skills) ===== -->
-        <section class="screen" id="inventory" aria-labelledby="inventory-title">
-            <span id="skills"></span>
-            <div class="wrap">
-                <h2 class="screen-title" id="inventory-title">Inventory</h2>
-                <div class="inv-groups screen-body">
-                    <div class="inv-group">
-                        <h3>Game design</h3>
-                        <ul class="slots">
-                            <li class="slot">Core loops</li>
-                            <li class="slot">Level design</li>
-                            <li class="slot">Greyboxing</li>
-                            <li class="slot">Playtesting</li>
-                            <li class="slot">Design documents</li>
-                        </ul>
-                    </div>
-                    <div class="inv-group">
-                        <h3>Engines and tools</h3>
-                        <ul class="slots">
-                            <li class="slot">Unity</li>
-                            <li class="slot">Unreal Engine 5</li>
-                            <li class="slot">Meta Quest VR</li>
-                            <li class="slot">Git</li>
-                            <li class="slot">Figma</li>
-                            <li class="slot">DaVinci Resolve</li>
-                        </ul>
-                    </div>
-                    <div class="inv-group">
-                        <h3>Programming and AI</h3>
-                        <ul class="slots">
-                            <li class="slot">C#</li>
-                            <li class="slot">C++</li>
-                            <li class="slot">Python</li>
-                            <li class="slot">TypeScript</li>
-                            <li class="slot">React</li>
-                            <li class="slot">ML-Agents</li>
-                            <li class="slot">A* pathfinding</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== SAVE FILE (Resume) ===== -->
-        <section class="screen" id="save" aria-labelledby="save-title">
-            <div class="wrap">
-                <h2 class="screen-title" id="save-title">Save file</h2>
-                <div class="save-slot screen-body">
-                    <div>
-                        <p class="save-label">Slot 1</p>
-                        <p class="save-file">Tan_Shang_Ren_Resume.pdf</p>
-                        <p class="save-desc">My resume as a PDF.</p>
-                    </div>
-                    <a class="btn btn--primary" href="assets/Tan_Shang_Ren_Resume.pdf" download>Download resume</a>
-                </div>
-            </div>
-        </section>
-
         <!-- ===== CONTACT ===== -->
         <section class="screen" id="contact" aria-labelledby="contact-title">
+            <span id="save"></span>
             <div class="wrap">
                 <h2 class="screen-title" id="contact-title">Contact</h2>
-                <p class="screen-intro">Open to full-time game developer and game designer roles. Email is the fastest way to reach me.</p>
+                <p class="screen-intro">I'm looking for game design roles. I graduate in March 2027, then serve National Service. Email is the fastest way to reach me.</p>
                 <a class="contact-email" href="mailto:tanshangren07@gmail.com">tanshangren07@gmail.com</a>
                 <div class="btn-row contact-links">
+                    <a class="btn btn--primary" href="assets/Tan_Shang_Ren_Resume.pdf" download>Resume (PDF)</a>
                     <a class="btn" href="https://www.linkedin.com/in/tan-shang-ren" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
                     <a class="btn" href="https://github.com/Sinisterup" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
                 </div>

@@ -292,7 +292,8 @@ document.querySelectorAll('[data-embed]').forEach(btn => {
    ============================================= */
 const clips = document.querySelectorAll('video.clip');
 if (reducedMotion) {
-    clips.forEach(v => { v.controls = true; });   // no autoplay: let people start it themselves
+    // no autoplay: let people start it themselves (on a card, the clip is on the game's page)
+    clips.forEach(v => { v.controls = !v.closest('.level-card'); });
 } else if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
         entries.forEach(({ target, isIntersecting }) => {

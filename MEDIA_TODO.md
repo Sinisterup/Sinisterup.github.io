@@ -1,37 +1,23 @@
-# Media still to add
+# Media
 
-What is still missing from the site, plus a few extras. To add a clip or image, see the last section.
+Nothing is missing: every image and clip on the site is stored in this repo. This file lists optional extras and how to add one.
 
 **Video settings:** MP4 (H.264), 1280 × 720, 30 fps, no sound, under 5 MB each.
 **Posters:** a JPG frame from the clip, 1280 × 720, under 200 KB.
 
-## Still to write
+## Optional extras
 
-Both are for `levels/panda-unexpress.html`. Their sections are left out of the page until the text exists.
-
-| What | Detail |
+| Where | What it would add |
 |---|---|
-| One design change after testing | What players did in the headset, what you changed, what happened next. 2-3 sentences |
-| One result | A playtest number, a player quote, a showcase or a grade. 1-2 sentences |
-
-## Nice to have
-
-| File | What it would add |
-|---|---|
-| `assets/projects/one-run/one-run-gameplay.mp4` + `.jpg` | 15 s of a fight in the live build. The page has screenshots and the playable game for now |
+| `levels/panda-unexpress.html` | One design change after testing: what players did in the headset, what changed, what happened next |
+| `levels/panda-unexpress.html` | One result: a playtest number, a player quote, a showcase or a grade |
+| `assets/projects/one-run/one-run-gameplay.mp4` + `.jpg` | 15 s of a fight in the live build |
 | `assets/projects/huntline/` | A fresh clip with the debug text in the top-left corner turned off |
-| A link | Huntline gameplay video or build, once one is public |
-
-## Images loaded from other sites
-
-These work now, but break if the original is removed. Saving local copies is safer.
-
-- Three Bang! screenshots load from itch.io.
-- Video thumbnails in "Other work" and the Panda trailer image load from YouTube.
+| Huntline page, Links | A gameplay video or build, once one is public |
 
 ## Adding a clip or image
 
-Paste one of these where it should go. Paths start with `../assets/` on level pages and `assets/` on `index.html`.
+Paste one of these where it should go. Paths start with `../assets/` on pages in `levels/`, and `assets/` on `index.html` and `archive.html`.
 
 ```html
 <!-- Clip -->
@@ -43,7 +29,7 @@ Paste one of these where it should go. Paths start with `../assets/` on level pa
 <img src="../assets/projects/huntline/huntline-map-after.jpg" alt="Describe the image" width="1600" height="900" loading="lazy">
 ```
 
-Inside a `<figure>`, wrap the clip or image in `<div class="frame">…</div>` to get the pixel border.
+Inside a `<figure>`, wrap the clip or image in `<div class="frame">…</div>` to get the border. For a plan or chart SVG on a light background, use `<div class="frame frame--plan">`.
 
 To shrink a clip:
 

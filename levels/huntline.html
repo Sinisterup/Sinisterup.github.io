@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Huntline | Tan Shang Ren</title>
+    <title>Huntline | Tan Shang Ren, Game Designer</title>
     <meta name="description" content="Huntline: a 1v1 first-person parkour chase-tag game against an AI rival that shows its thinking. Solo Unity project by Tan Shang Ren, including a full map redesign after tutor feedback.">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="theme-color" content="#0b0b0c">
@@ -11,7 +11,7 @@
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://sinisterup.github.io/levels/huntline.html">
-    <meta property="og:title" content="Huntline | Tan Shang Ren">
+    <meta property="og:title" content="Huntline | Tan Shang Ren, Game Designer">
     <meta property="og:description" content="1v1 parkour chase-tag against an AI rival that shows its thinking. Map redesign, AI and results.">
     <meta property="og:image" content="https://sinisterup.github.io/assets/og.png">
     <meta property="og:image:width" content="1200">
@@ -32,8 +32,9 @@
     <header class="hud">
         <a class="hud-back" href="../#menu"><span class="arrow arrow--left" aria-hidden="true"></span>Menu</a>
         <nav class="hud-links" aria-label="Sections">
-            <a href="../#levels">Level select</a>
-            <a class="hud-opt" href="../#contact">Contact</a>
+            <a href="../#levels">Games</a>
+            <a href="../#about">About</a>
+            <a href="../#contact">Contact</a>
         </nav>
     </header>
 
@@ -41,7 +42,7 @@
         <article class="wrap">
 
             <header class="level-head">
-                <p class="level-kicker">Level 1</p>
+                <p class="level-kicker">Parkour chase-tag</p>
                 <h1 class="level-title">Huntline</h1>
                 <p class="pitch">A 1v1 parkour chase-tag game where your rival is an AI that plays both sides and shows you what it's thinking.</p>
             </header>
@@ -53,9 +54,19 @@
                         </video>
             </div>
 
+            <!-- 2. Short version -->
+            <section class="short" aria-labelledby="short">
+                <h2 class="short-title" id="short">Short version</h2>
+                <dl class="short-list">
+                    <div><dt>Problem</dt><dd>The first map was separate islands with too few routes.</dd></div>
+                    <div><dt>What I changed</dt><dd>I rebuilt it as one connected court, then kept playing it and rebuilding it, up to version 5.</dd></div>
+                    <div><dt>Where it stands</dt><dd>Almost every spot on the floor has 3 or more ways out, checked by a script. Next is testing with other players.</dd></div>
+                </dl>
+            </section>
+
             <!-- 3. Stats -->
             <dl class="stats-panel">
-                <div><dt>Role</dt><dd>Solo: design, code and AI</dd></div>
+                <div><dt>Role</dt><dd>Solo project</dd></div>
                 <div><dt>Team</dt><dd>Solo</dd></div>
                 <div><dt>Duration</dt><dd>Oct 2026 – Feb 2027 (in progress)</dd></div>
                 <div><dt>Engine</dt><dd>Unity, C#</dd></div>
@@ -77,7 +88,7 @@
                     <li>Designed the game and the court, then rebuilt the court after tutor feedback.</li>
                     <li>Built the parkour movement: wall-running, sliding and dashing.</li>
                     <li>Built a 3-part AI rival: a zone map that predicts who reaches where first, a small language model that picks the strategy and writes the on-screen thoughts, and a movement model trained with ML-Agents.</li>
-                    <li>Wrote 112 automated tests.</li>
+                    <li>The project has 112 automated tests.</li>
                 </ul>
             </section>
 
@@ -168,6 +179,11 @@
                     <li>No single route is used in more than 30% of chases.</li>
                     <li>Tags happen in the outer band, not in the middle.</li>
                 </ul>
+            </section>
+
+            <!-- 7. The AI, closed by default -->
+            <details class="block prose more">
+                <summary><h2 class="block-title">How the AI works</h2></summary>
 
                 <h3>Choosing the AI's brain</h3>
                 <p>A small language model picks the strategy and writes the thoughts on screen. The 1B model's thoughts were poor, so I chose the 3B one (Llama 3.2 3B). Its median reply time is 242 ms.</p>
@@ -184,11 +200,8 @@
                 <h3>Teaching it to climb</h3>
                 <p>On 6 December I played six chases against the AI and it lost all six. The log showed why: in 52 of 63 plans it was standing on the floor. I could sit on a tall block and it just paced underneath. As Runner, it also changed its mind almost every second.</p>
                 <p>So I taught it to climb and to pull itself up ledges, and made it stick with a plan unless a new one is clearly better. In tests it now reaches every area of the court (60 of 60 trips) and every high spot (29 of 29). In the match I recorded the next day I still won 5–1, but this time it caught me once.</p>
-            </section>
 
-            <!-- 7. Results -->
-            <section class="block" aria-labelledby="results">
-                <h2 class="block-title" id="results">Results so far</h2>
+                <h3>Training results</h3>
                 <div class="metrics">
                     <div class="metric"><p class="metric-value">0.43 s</p><p class="metric-label">Average error in the travel times the zone map predicts</p></div>
                     <div class="metric"><p class="metric-value">242 ms</p><p class="metric-label">Median reply from the language model in a benchmark (Llama 3.2 3B)</p></div>
@@ -210,7 +223,7 @@
                     </figure>
                 </div>
                 <p class="after-media">After the later run, the Hunter wins about half its chases and falls are down to 5%. That's a fair fight against itself. Whether it's a fair fight against people is the next thing to test.</p>
-            </section>
+            </details>
 
             <!-- 8. Links -->
             <section class="block" aria-labelledby="links">
@@ -218,9 +231,9 @@
                 <p>There's no public build yet. The clips on this page come from a full match I recorded on 7 December 2026.</p>
             </section>
 
-            <nav class="next-nav" aria-label="Levels">
-                <a class="btn" href="../#levels"><span class="arrow arrow--left" aria-hidden="true"></span>Level select</a>
-                <a class="btn btn--primary" href="one-run.html">Next level: One Run <span class="arrow" aria-hidden="true"></span></a>
+            <nav class="next-nav" aria-label="More games">
+                <a class="btn" href="panda-unexpress.html"><span class="arrow arrow--left" aria-hidden="true"></span>Previous: Panda</a>
+                <a class="btn btn--primary" href="one-run.html">Next: One Run <span class="arrow" aria-hidden="true"></span></a>
             </nav>
         </article>
     </main>
