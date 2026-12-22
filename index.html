@@ -42,33 +42,60 @@
 
     <main>
 
-        <!-- ===== TITLE SCREEN ===== -->
-        <section class="title-screen" id="home" aria-labelledby="title-name">
-            <span class="stars" aria-hidden="true"></span>
-            <span class="title-corner title-corner--l" aria-hidden="true">1P</span>
-            <span class="title-corner title-corner--r" aria-hidden="true">Credit 01</span>
-            <div>
-                <h1 class="title-name" id="title-name">Tan Shang Ren</h1>
-                <p class="title-role">GAME DEVELOPER</p>
-                <a class="press-start blink" href="#menu">Press Start</a>
-                <p class="title-hint">Press Enter, click, tap or scroll</p>
+        <!-- ===== FIRST SCREEN: name, menu, game preview =====
+             Each game's preview lives inside its own menu link. On a wide screen with a mouse
+             style.css places the selected one on the right; on phones they are the cards you tap. -->
+        <section class="first-screen" id="menu" aria-labelledby="my-name">
+            <div class="first-inner">
+                <div class="intro">
+                    <h1 class="intro-name" id="my-name">Tan Shang Ren</h1>
+                    <p class="intro-role">Game Designer</p>
+                    <p class="intro-line">I build a game, play it, find what's wrong and rebuild it.</p>
+                </div>
+
+                <nav class="menu" aria-label="Main menu">
+                    <ul class="menu-games">
+                        <li><a href="levels/huntline.html">
+                            <span class="menu-label"><span class="arrow" aria-hidden="true"></span>Huntline</span>
+                            <div class="menu-panel">
+                                <div class="menu-media"><video class="menu-clip" muted loop playsinline preload="none" poster="assets/projects/huntline/huntline-card.jpg" width="960" height="540" aria-hidden="true"><source src="assets/projects/huntline/huntline-card.mp4" type="video/mp4"></video></div>
+                                <p class="menu-desc">First-person parkour chase-tag against an AI rival that shows its thinking.</p>
+                                <dl class="menu-meta"><div><dt>Role</dt><dd>Solo project</dd></div><div><dt>Engine</dt><dd>Unity, C#</dd></div></dl>
+                            </div>
+                        </a></li>
+                        <li><a href="levels/one-run.html">
+                            <span class="menu-label"><span class="arrow" aria-hidden="true"></span>One Run</span>
+                            <div class="menu-panel">
+                                <div class="menu-media"><img class="menu-whole" src="assets/projects/one-run/one-run-cover.jpg" alt="" width="630" height="500"></div>
+                                <p class="menu-desc">Daily-challenge deckbuilder. One seeded run a day, the same for everyone.</p>
+                                <dl class="menu-meta"><div><dt>Role</dt><dd>Game designer, lead engineer</dd></div><div><dt>Engine</dt><dd>Unity 6, WebGL</dd></div></dl>
+                            </div>
+                        </a></li>
+                        <li><a href="levels/bang-goes-the-ants.html">
+                            <span class="menu-label"><span class="arrow" aria-hidden="true"></span>Bang! Goes the Ants</span>
+                            <div class="menu-panel">
+                                <div class="menu-media"><img src="assets/projects/bang-goes-the-ants/bang-cover.jpg" alt="" width="1600" height="884"></div>
+                                <p class="menu-desc">2D action platformer. Dig deeper and survive waves of ants. Made in a week-long jam.</p>
+                                <dl class="menu-meta"><div><dt>Role</dt><dd>UI, level design, SFX, VFX</dd></div><div><dt>Engine</dt><dd>Unity, HTML5</dd></div></dl>
+                            </div>
+                        </a></li>
+                        <li><a href="levels/panda-unexpress.html">
+                            <span class="menu-label"><span class="arrow" aria-hidden="true"></span>Panda Unexpress</span>
+                            <div class="menu-panel">
+                                <div class="menu-media"><video class="menu-clip" muted loop playsinline preload="none" poster="assets/projects/panda-unexpress/panda-poster.jpg" width="1280" height="720" aria-hidden="true"><source src="assets/projects/panda-unexpress/panda-loop.mp4" type="video/mp4"></video></div>
+                                <p class="menu-desc">VR bubble-tea shop with physical drink stations and voice commands.</p>
+                                <dl class="menu-meta"><div><dt>Role</dt><dd>Lead developer</dd></div><div><dt>Engine</dt><dd>Unity, Meta Quest</dd></div></dl>
+                            </div>
+                        </a></li>
+                    </ul>
+                    <ul class="menu-more">
+                        <li><a href="#about"><span class="menu-label"><span class="arrow" aria-hidden="true"></span>About</span></a></li>
+                        <li><a href="assets/Tan_Shang_Ren_Resume.pdf" download><span class="menu-label"><span class="arrow" aria-hidden="true"></span>Resume<span class="visually-hidden"> (download PDF)</span></span></a></li>
+                        <li><a href="#contact"><span class="menu-label"><span class="arrow" aria-hidden="true"></span>Contact</span></a></li>
+                    </ul>
+                </nav>
             </div>
         </section>
-
-        <!-- ===== MAIN MENU ===== -->
-        <nav class="menu-screen" id="menu" aria-labelledby="menu-title">
-            <div class="menu-box">
-                <h2 class="menu-title" id="menu-title">Main menu</h2>
-                <ul class="menu-list">
-                    <li><a href="#levels"><span class="arrow" aria-hidden="true"></span><span class="menu-label">Start game</span><span class="menu-sub">Level select: my projects</span></a></li>
-                    <li><a href="#character"><span class="arrow" aria-hidden="true"></span><span class="menu-label">Character</span><span class="menu-sub">About me</span></a></li>
-                    <li><a href="#inventory"><span class="arrow" aria-hidden="true"></span><span class="menu-label">Inventory</span><span class="menu-sub">Skills and tools</span></a></li>
-                    <li><a href="assets/Tan_Shang_Ren_Resume.pdf" download><span class="arrow" aria-hidden="true"></span><span class="menu-label">Save file</span><span class="menu-sub">Download my resume (PDF)</span></a></li>
-                    <li><a href="#contact"><span class="arrow" aria-hidden="true"></span><span class="menu-label">Contact</span><span class="menu-sub">Email, LinkedIn, GitHub</span></a></li>
-                </ul>
-                <p class="menu-help" aria-hidden="true">Up / down to choose. Enter to select.</p>
-            </div>
-        </nav>
 
         <!-- ===== LEVEL SELECT ===== -->
         <section class="screen" id="levels" aria-labelledby="levels-title">
@@ -144,7 +171,7 @@
                     <li class="level">
                         <a class="level-card" href="levels/bang-goes-the-ants.html">
                             <div class="level-media">
-                                <img src="https://img.itch.zone/aW1hZ2UvNTU4MjgyNC8zMzcxMzg5MS5wbmc=/original/Yjj1XB.png" alt="Bang! Goes the Ants: the player in a hazmat suit leaps over a bomb exploding among crates and ants in an underground cave" width="1784" height="985" loading="lazy">
+                                <img src="assets/projects/bang-goes-the-ants/bang-cover.jpg" alt="Bang! Goes the Ants: the player in a hazmat suit leaps over a bomb exploding among crates and ants in an underground cave" width="1600" height="884" loading="lazy">
                             </div>
                             <div class="level-body">
                                 <span class="level-num">Level 4</span>

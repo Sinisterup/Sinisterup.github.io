@@ -103,7 +103,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     padding-inline: 16px;
     background: rgb(11 11 12 / 0.94);
     border-bottom: 3px solid var(--line);
-    transition: transform 200ms var(--ease-out);
+    transition: transform 200ms var(--ease-out), visibility 200ms;
 }
 @supports (backdrop-filter: blur(8px)) {
     .hud { background: rgb(11 11 12 / 0.82); backdrop-filter: blur(8px); }
@@ -124,116 +124,90 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hud-links a:hover { color: var(--ink); }
 .hud-links a[aria-current] { color: var(--accent); }
 @media (max-width: 520px) { .hud-links .hud-opt { display: none; } }
-/* On the title screen the HUD waits until you have pressed start */
-.js .hud[data-autohide]:not(.is-shown) { transform: translateY(-110%); }
+/* On the first screen the HUD waits until you scroll past the menu */
+.js .hud[data-autohide]:not(.is-shown) { transform: translateY(-110%); visibility: hidden; }
 body.has-hud { padding-top: var(--hud-h); }
 
 /* =============================================
-   TITLE SCREEN
+   FIRST SCREEN (name, menu, game preview)
+   Base styles are the phone and touch layout: every game shows its own picture.
    ============================================= */
-.title-screen {
-    position: relative;
+.first-screen {
     min-height: 100vh; min-height: 100dvh;
-    display: grid; place-items: center;
-    padding: 72px 20px 120px;
-    text-align: center;
-    cursor: pointer;
-    overflow: hidden;
+    display: grid; align-items: center;
+    padding: calc(var(--hud-h) + 24px) 20px 40px;
 }
-.title-corner {
-    position: absolute; top: 20px;
-    font-family: var(--px); font-size: 12px; text-transform: uppercase; color: var(--ink-2);
-}
-.title-corner--l { left: 20px; }
-.title-corner--r { right: 20px; }
-.title-name {
+.js .first-screen { padding-top: 32px; }   /* with JS the top bar is hidden here */
+.first-inner { position: relative; width: 100%; max-width: 1320px; margin-inline: auto; }
+.intro-name {
     font-family: var(--px); font-weight: 700; text-transform: uppercase;
-    font-size: clamp(36px, 7.4vw, 104px);
-    line-height: 1; letter-spacing: -0.01em;
-    text-wrap: balance;
+    font-size: clamp(24px, 8vw, 48px); line-height: 1; letter-spacing: -0.02em;
 }
-.title-role {
-    margin-top: 20px;
-    font-family: var(--px); font-size: clamp(15px, 2.6vw, 24px);
-    letter-spacing: 0.24em; color: var(--ink-2);
-}
-.press-start {
-    display: inline-block; margin-top: clamp(48px, 9vh, 96px);
-    padding: 10px 14px;
-    font-family: var(--px); font-size: clamp(18px, 3vw, 24px); text-transform: uppercase; text-decoration: none; color: var(--accent);
-    transition: transform 120ms var(--ease-out);
-}
-.press-start:active { transform: scale(0.97); }
-.title-hint { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+.intro-role { margin-top: 12px; font-family: var(--px); font-size: clamp(16px, 4.6vw, 22px); text-transform: uppercase; line-height: 1.2; }
+.intro-line { margin-top: 10px; max-width: 34ch; color: var(--ink-2); }
 
-/* pixel ground + a few stars: small details, no intro animation */
-.title-screen::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40px;
-    background:
-        linear-gradient(var(--line), var(--line)) top / 100% 3px no-repeat,
-        repeating-linear-gradient(90deg, var(--tint) 0 32px, var(--rule) 32px 64px) 0 3px / 100% 18px no-repeat,
-        repeating-linear-gradient(90deg, var(--rule) 0 32px, var(--tint) 32px 64px) 0 21px / 100% 19px no-repeat;
-}
-.stars {
-    position: absolute; top: 22%; left: 12%;
-    width: 6px; height: 6px; background: var(--line);
-    box-shadow:
-        74vw 6vh 0 var(--line),
-        64vw 44vh 0 var(--line),
-        6vw 46vh 0 var(--rule),
-        36vw -8vh 0 var(--rule),
-        80vw 32vh 0 var(--rule);
-}
+.menu { margin-top: 24px; }
+.menu a { display: block; text-decoration: none; }
+.menu .arrow { display: none; color: var(--accent); width: 10px; height: 18px; }
+.menu-label { font-family: var(--px); font-size: 18px; text-transform: uppercase; line-height: 1.2; }
+.menu-media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg); border: 3px solid var(--line); }
+.menu-media > * { width: 100%; height: 100%; object-fit: cover; }
+.menu-media > .menu-whole { object-fit: contain; }
+.menu-desc { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.menu-meta { display: none; }
 
-@media (prefers-reduced-motion: no-preference) {
-    .blink { animation: blink 1.1s steps(1, end) infinite; }
+.menu-games { display: grid; gap: 14px; }
+.menu-games a { display: grid; gap: 6px 14px; }
+.menu-games .menu-panel { display: contents; }
+.menu-games .menu-media { order: -1; }
+.menu a:active .menu-media { border-color: var(--accent); }
+@media (max-width: 599px) {
+    /* first game large, the other three as rows, so all four names fit on one phone screen */
+    .menu-games li + li a { grid-template-columns: 128px 1fr; align-items: center; }
+    .menu-games li + li .menu-desc { display: none; }
 }
-@keyframes blink { 50% { opacity: 0; } }
+@media (min-width: 600px) { .menu-games { grid-template-columns: 1fr 1fr; gap: 28px 24px; } }
 
-/* =============================================
-   MAIN MENU
-   ============================================= */
-.menu-screen {
-    min-height: 100vh; min-height: 100dvh;
-    display: grid; place-items: center;
-    padding: calc(var(--hud-h) + 32px) 20px 64px;
-    border-top: 3px solid var(--line);
+.menu-more { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 8px; border-top: 2px solid var(--line); }
+.menu-more a { padding: 12px 0; }
+.menu-more .menu-label { font-size: 16px; }
+
+/* Wide screen with a mouse: text list on the left, the selected game on the right */
+@media (min-width: 900px) and (hover: hover) {
+    .first-screen { --left: clamp(380px, 35vw, 470px); --gap: clamp(36px, 4vw, 64px); padding-inline: 40px; }
+    .intro, .menu { width: var(--left); }
+    .intro-name { font-size: clamp(35px, 3.1vw, 43px); }
+    .menu { margin-top: 28px; }
+    .menu-games { display: block; }
+    .menu-games a { display: block; }
+    .menu .arrow { display: inline-block; visibility: hidden; }
+    .menu-label { display: flex; align-items: center; gap: 14px; padding: 11px 10px; font-size: clamp(20px, 1.75vw, 24px); }
+    .menu-more { display: block; margin-top: 12px; padding-top: 12px; }
+    .menu-more a { padding: 0; }
+    .menu-more .menu-label { padding-block: 7px; font-size: 18px; }
+
+    .menu-games .menu-panel {
+        display: block; visibility: hidden;
+        position: absolute; left: calc(var(--left) + var(--gap)); right: 0;
+        top: 0; bottom: 0; height: fit-content; margin-block: auto;
+    }
+    .menu-desc { margin-top: 24px; font-size: 19px; color: var(--ink); }
+    .menu-meta { display: flex; gap: 40px; margin-top: 12px; }
+    .menu-meta dt { font-family: var(--px); font-size: 12px; text-transform: uppercase; color: var(--ink-2); }
+    .menu-meta dd { font-size: 16px; }
+
+    /* .is-sel = the highlighted item, .is-shown = the game in the preview (it stays while About, Resume
+       or Contact is highlighted). Without JS, hover and focus do the same job and Huntline is the default. */
+    .menu a.is-sel .menu-label,
+    html:not(.js) .menu a:is(:hover, :focus-visible) .menu-label { color: var(--accent); background: var(--accent-soft); }
+    .menu a.is-sel .arrow,
+    html:not(.js) .menu a:is(:hover, :focus-visible) .arrow { visibility: visible; }
+    .menu a.is-shown .menu-panel,
+    html:not(.js) .menu-games a:is(:hover, :focus-visible) .menu-panel,
+    html:not(.js) .menu-games:not(:has(a:is(:hover, :focus-visible))) li:first-child .menu-panel { visibility: visible; }
+    .menu a.is-sel .menu-media { box-shadow: 8px 8px 0 var(--accent); }
+    .js .menu a.is-sel:focus-visible { outline: none; }   /* the focused item is always the highlighted one */
 }
-.menu-box {
-    width: min(100%, 560px);
-    background: var(--paper);
-    border: 3px solid var(--line);
-    padding: 24px 16px 20px;
-}
-@media (min-width: 600px) { .menu-box { padding: 32px 32px 24px; } }
-.menu-title {
-    font-family: var(--px); font-size: 14px; text-transform: uppercase; color: var(--ink-2);
-    padding: 0 8px 16px; margin-bottom: 8px;
-    border-bottom: 3px solid var(--line);
-}
-.menu-list a {
-    display: grid; grid-template-columns: 24px 1fr; column-gap: 8px; align-items: center;
-    padding: 12px 8px;
-    text-decoration: none;
-}
-.menu-list .arrow { grid-row: 1 / span 2; visibility: hidden; color: var(--accent); width: 10px; height: 18px; }
-.menu-label { font-family: var(--px); font-size: clamp(20px, 5.4vw, 28px); text-transform: uppercase; line-height: 1.2; }
-.menu-sub { grid-column: 2; font-size: 15px; color: var(--ink-2); }
-/* without JS: hover/focus shows the selector. With JS: exactly one item is selected. */
-html:not(.js) .menu-list a:is(:hover, :focus-visible) .arrow,
-.menu-list a.is-sel .arrow { visibility: visible; }
-.menu-list a.is-sel { background: var(--accent-soft); }
-.menu-list a.is-sel .menu-label { color: var(--accent); }
-.menu-list a:active .menu-label { transform: translateX(2px); }
-.menu-list a:focus-visible { outline-offset: -3px; }
-/* with JS the focused item is always the selected one, so the arrow + colour is the focus indicator */
-.js .menu-list a.is-sel:focus-visible { outline: none; }
-.menu-help {
-    margin-top: 16px; padding: 14px 8px 0;
-    border-top: 3px solid var(--line);
-    font-family: var(--px); font-size: 12px; text-transform: uppercase; color: var(--ink-2);
-}
-@media (hover: none) { .menu-help { display: none; } }
 
 /* =============================================
    SCREENS (index sections)
